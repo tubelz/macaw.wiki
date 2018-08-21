@@ -33,13 +33,13 @@ All it has is a `*sdl.Point` variable. To add or remove components from the enti
 
 ```
 // Player component
-player.AddComponent("position", &entity.PositionComponent{&sdl.Point{20, 20}})
-player.AddComponent("collision", &entity.CollisionComponent{CollisionAreas: []sdl.Rect{sdl.Rect{0, 0, 10, 80}}})
+player.AddComponent(&entity.PositionComponent{&sdl.Point{20, 20}})
+player.AddComponent(&entity.CollisionComponent{CollisionAreas: []sdl.Rect{sdl.Rect{0, 0, 10, 80}}})
 
 // Let's also add a camera component that is required to the game engine to be run!
 camera := em.Create("camera")
-camera.AddComponent("position", &entity.PositionComponent{&sdl.Point{0, 0}})
-camera.AddComponent("camera", &entity.CameraComponent{
+camera.AddComponent(&entity.PositionComponent{&sdl.Point{0, 0}})
+camera.AddComponent(&entity.CameraComponent{
 	ViewportSize: sdl.Point{800, 600},
 	WorldSize:    sdl.Point{1145, 600},
 })
